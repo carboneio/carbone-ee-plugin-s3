@@ -18,6 +18,9 @@ services:
       - s3mock
     environment:
       LANG: C.UTF-8
+      # Since Carbone 5.16.0 the default (1084) blocks outgoing traffic to local networks (+1024),
+      # which includes S3Mock on the Docker network: keep the other protections only
+      CARBONE_EE_SECURITYLEVEL: 60
       AWS_ACCESS_KEY_ID: carbone
       AWS_SECRET_ACCESS_KEY: carbone-e2e-secret
       AWS_ENDPOINT_URL: http://s3mock:9090/
